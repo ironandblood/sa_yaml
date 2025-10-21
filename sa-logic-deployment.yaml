@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sa-logic
+  labels:
+    app: sa-logic
+spec:
+  selector:
+     matchLabels:
+       app: sa-logic
+  replicas: 2
+  minReadySeconds: 15
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: 
+      maxUnavailable: 1
+      maxSurge: 1 
+  template:
+    metadata:
+      labels:
+        app: sa-logic
+    spec:
+      containers:
+        - image: gcr.io/cis2025fall/sa_logic:latest
+          imagePullPolicy: Always
+          name: sa-logic
+          env:
+            - name: KAFKA_BROKER_URL
+              value: "kafka:9092"
+          ports:
+            - containerPort: 5000
